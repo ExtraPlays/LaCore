@@ -1,5 +1,6 @@
 package com.github.extraplays.lacore.bukkit;
 
+import com.github.extraplays.lacore.bukkit.inventory.InventoryManager;
 import com.github.extraplays.lacore.bukkit.scheduler.BukkitSchedulerAdapter;
 import com.github.extraplays.lacore.lang.LangMiniMessage;
 import com.github.extraplays.lacore.lang.LanguageManager;
@@ -16,9 +17,13 @@ public abstract class LaPlugin extends JavaPlugin {
     private LanguageManager languageManager;
     private LangMiniMessage langMiniMessage;
     private BukkitSchedulerAdapter scheduler;
+    private InventoryManager inventoryManager;
 
     @Override
     public final void onEnable() {
+
+        this.inventoryManager = new InventoryManager(this);
+
         onPluginEnable();
     }
 
@@ -39,7 +44,6 @@ public abstract class LaPlugin extends JavaPlugin {
         );
 
         this.langMiniMessage = new LangMiniMessage(languageManager, createLanguageResolver());
-
         onPluginLoad();
     }
 
@@ -79,5 +83,9 @@ public abstract class LaPlugin extends JavaPlugin {
 
     protected BukkitSchedulerAdapter scheduler() {
         return scheduler;
+    }
+
+    protected InventoryManager inventories() {
+        return inventoryManager;
     }
 }

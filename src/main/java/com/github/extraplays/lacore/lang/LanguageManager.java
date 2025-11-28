@@ -32,7 +32,6 @@ public class LanguageManager {
             plugin.getLogger().warning("Could not create langs directory: " + dir.getPath());
         }
 
-        // 1) Garante que os básicos existem (pt-br, en-us, etc.)
         for (String langCode : baseLangs) {
             String normalized = normalize(langCode);
             String fileName = normalized + ".yml";
