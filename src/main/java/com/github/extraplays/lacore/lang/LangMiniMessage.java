@@ -4,7 +4,9 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.command.CommandSender;
 
+import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Consumer;
 
 public class LangMiniMessage {
 
@@ -33,5 +35,15 @@ public class LangMiniMessage {
         }
 
         return mini.deserialize(formatted);
+    }
+
+    public void send(CommandSender sender, String key) {
+        sender.sendMessage(message(sender, key));
+    }
+
+    public void send(CommandSender sender, String key, Consumer<Map<String, String>> builder) {
+        Map<String, String> placeholders = new HashMap<>();
+        builder.accept(placeholders);
+        sender.sendMessage(message(sender, key, placeholders));
     }
 }
